@@ -61,7 +61,7 @@ The settings are in `codegen.ts`. The Docker build generates the SDK itself, so 
 - Every user-facing text is a key in both `en.json` and `de.json`.
 - Link with `LocalizedLink`, `LocalizedNavLink`, `LocalizedNavigate` or `useLocalizedNavigate`, never with the router's own: they add the language to the path.
 - The app is dark only; colours are the theme tokens in `src/index.css`.
-- Read configuration only through `config`. A new value goes in `src/config/env.ts` (conversion, validation, default), `src/vite-env.d.ts` and `config.sh`.
+- Read configuration only through `config`. A new `VITE_*` variable is declared with its JSDoc in `src/vite-env.d.ts` and read in `src/config/env.ts`; the container forwards it on its own.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 
 ## Testing

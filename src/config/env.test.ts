@@ -22,7 +22,7 @@ describe("config", () => {
   it("prefers what the container injected over the build variables", async () => {
     vi.stubEnv("VITE_API_BASE_URL", "http://localhost:8000");
     vi.stubEnv("VITE_OTEL_ENABLED", "true");
-    window.APP_CONFIG = { apiBaseUrl: "https://api.example.com", otelEnabled: "" };
+    window.APP_CONFIG = { VITE_API_BASE_URL: "https://api.example.com", VITE_OTEL_ENABLED: "" };
 
     expect(await loadConfig()).toMatchObject({
       apiBaseUrl: "https://api.example.com",
@@ -32,9 +32,9 @@ describe("config", () => {
 
   it("normalizes the values", async () => {
     window.APP_CONFIG = {
-      apiBaseUrl: " https://api.example.com/ ",
-      otelEnabled: "TRUE",
-      serviceName: " storefront ",
+      VITE_API_BASE_URL: " https://api.example.com/ ",
+      VITE_OTEL_ENABLED: "TRUE",
+      VITE_OTEL_SERVICE_NAME: " storefront ",
     };
 
     expect(await loadConfig()).toMatchObject({
@@ -45,8 +45,10 @@ describe("config", () => {
   });
 
   it("rejects a flag that is not a boolean", async () => {
-    window.APP_CONFIG = { otelEnabled: "yes" };
+    window.APP_CONFIG = { VITE_OTEL_ENABLED: "yes" };
 
-    await expect(loadConfig()).rejects.toThrow('OTEL_ENABLED must be "true" or "false", got "yes"');
+    await expect(loadConfig()).rejects.toThrow(
+      'VITE_OTEL_ENABLED must be "true" or "false", got "yes"',
+    );
   });
 });

@@ -14,7 +14,7 @@ describe("instrumentation", () => {
       }),
     );
     vi.stubGlobal("fetch", fetch);
-    window.APP_CONFIG = { otelEnabled };
+    window.APP_CONFIG = { VITE_OTEL_ENABLED: otelEnabled };
 
     await import("./instrumentation");
     const { createGraphqlSdk } = await import("./api/graphql/client");
