@@ -1,0 +1,28 @@
+{
+  "app": {
+    "title": "React Template",
+    "tagline": "A starting point for React projects"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "nav": {
+    "label": "Main",
+    "about": "About"
+  },
+  "home": {
+    "title": "Welcome",
+    "intro": "Replace this page with your own."
+  },
+  "about": {
+    "title": "About",
+    "intro": "Say what your project does."
+  },
+  "errors": {
+    "serverErrorHeading": "Something went wrong",
+    "serverErrorBody": "An unexpected error occurred.",
+    "backHome": "Back to the home page"
+  }
+}

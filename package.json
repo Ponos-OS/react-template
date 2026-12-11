@@ -1,0 +1,92 @@
+{
+  "name": "react-template",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm run generate && tsc --noEmit && vite build",
+    "clean": "rm -rf dist coverage storybook-static src/api/generated",
+    "dev": "pnpm run generate && vite",
+    "docker:build": "docker build -t react-template .",
+    "docker:run": "docker run --rm -p 8080:8080 react-template",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "generate": "graphql-codegen --config codegen.ts",
+    "lint": "pnpm run format && pnpm run typecheck && oxlint . && jscpd",
+    "lint:check": "pnpm run format:check && pnpm run typecheck && oxlint . && jscpd",
+    "playwright:install": "playwright install chromium",
+    "storybook": "pnpm run generate && storybook dev -p 6006",
+    "storybook:build": "pnpm run generate && storybook build",
+    "test": "pnpm run generate && vitest run",
+    "typecheck": "pnpm run generate && tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/browser-instrumentation": "^0.13.1",
+    "@opentelemetry/core": "^3.1.2",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.302.0",
+    "@opentelemetry/resources": "^3.1.2",
+    "@opentelemetry/sdk-trace": "^3.1.2",
+    "@opentelemetry/semantic-conventions": "^1.45.0",
+    "class-variance-authority": "^0.7.1",
+    "graphql": "^16.15.0",
+    "graphql-request": "^7.4.0",
+    "i18next": "^27.2.11",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3",
+    "react-router": "^8.5.3"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/typescript-graphql-request": "^8.0.2",
+    "@graphql-codegen/typescript-operations": "^7.0.4",
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-vitest": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/browser-playwright": "5.1.2",
+    "jscpd": "^5.4.3",
+    "jsdom": "^31.0.1",
+    "lefthook": "^2.3.2",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tailwindcss": "^1.17.3",
+    "oxlint-tsgolint": "^7.0.2009",
+    "playwright": "^1.65.2",
+    "react-docgen": "^8.0.4",
+    "storybook": "^11.0.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "11.20.0",
+      "onFail": "error"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^24.18.1",
+      "onFail": "error"
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.20.0"
+}

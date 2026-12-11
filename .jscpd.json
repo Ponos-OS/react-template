@@ -1,0 +1,10 @@
+{
+  "path": ["src"],
+  "format": ["typescript", "tsx", "javascript"],
+  "ignore": ["**/generated/**", "**/*.test.ts", "**/*.test.tsx"],
+  "gitignore": true,
+  "minLines": 8,
+  "minTokens": 70,
+  "reporters": ["console"],
+  "threshold": 4.2
+}

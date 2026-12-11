@@ -1,0 +1,21 @@
+# Installed by `pnpm install`.
+
+pre-commit:
+  # `pnpm run lint` applies fixes: stop the commit so they can be reviewed and staged.
+  fail_on_changes: always
+  jobs:
+    - name: lint
+      run: pnpm run lint
+
+pre-push:
+  fail_on_changes: always
+  jobs:
+    - name: lint
+      run: pnpm run lint
+    - name: unit tests
+      run: pnpm run test
+
+commit-msg:
+  jobs:
+    - name: conventional commit message
+      run: pnpm exec commitlint --edit {1}
