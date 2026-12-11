@@ -7,7 +7,6 @@
     "build": "pnpm run generate && tsc --noEmit && vite build",
     "clean": "rm -rf dist coverage storybook-static src/api/generated",
     "dev": "pnpm run generate && vite",
-    "docker:build": "docker build -t react-template .",
     "docker:run": "docker run --rm -p 8080:8080 react-template",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
