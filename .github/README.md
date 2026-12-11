@@ -1,4 +1,8 @@
-# React Template
+<p align="center">
+    <img src="../public/favicon.svg" width="128" height="128" alt="ReactJS template logo" />
+</p>
+
+<h1 align="center">React Template</h1>
 
 A template for React projects built with Vite.
 
